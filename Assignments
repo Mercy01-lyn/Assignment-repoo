@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Layout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>My Responsive Website</h1>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Layout (Grid) -->
+  <main class="grid-container">
+    <!-- Content -->
+    <section class="content">
+      <h2>Welcome</h2>
+      <p>This is the main content area. It adjusts with the screen size.</p>
+
+      <!-- Flexbox Cards -->
+      <div class="card-container">
+        <div class="card">Card 1</div>
+        <div class="card">Card 2</div>
+        <div class="card">Card 3</div>
+      </div>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h3>Sidebar</h3>
+      <p>Additional links or ads go here.</p>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 My Responsive Website</p>
+  </footer>
+</body>
+</html>
+
+style.css
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Basic Styles */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header, nav, footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 1em;
+}
+
+/* Navigation (Flexbox) */
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1em;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5em 1em;
+  transition: background 0.3s;
+}
+
+nav a:hover {
+  background: #555;
+  border-radius: 4px;
+}
+
+/* Main Layout (Grid) */
+.grid-container {
+  display: grid;
+  grid-template-columns: 3fr 1fr; /* content + sidebar */
+  gap: 1.5em;
+  padding: 1.5em;
+}
+
+/* Content */
+.content {
+  background: #f4f4f4;
+  padding: 1em;
+  border-radius: 6px;
+}
+
+/* Sidebar */
+.sidebar {
+  background: #e2e2e2;
+  padding: 1em;
+  border-radius: 6px;
+}
+
+/* Cards (Flexbox) */
+.card-container {
+  display: flex;
+  gap: 1em;
+  margin-top: 1em;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  flex: 1 1 30%; /* flexible size */
+  min-width: 150px;
+  text-align: center;
+  padding: 1em;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Footer */
+footer {
+  margin-top: 1.5em;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .grid-container {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid-container {
+    grid-template-columns: 1fr; /* stack content & sidebar */
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+}
